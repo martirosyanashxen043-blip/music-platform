@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Երաժշտական Աշխարհ | Մեթոդական Հարթակ</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff8c42;
+            --bg: #f8f9fa;
+            --text: #2b2d42;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Նավիգացիա */
+        header { background: var(--primary); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--secondary); }
+
+        /* Գլխավոր հատված */
+        .hero { text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, #e0eafc, #cfdef3); }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+        .btn { display: inline-block; background: var(--secondary); color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 25px; cursor: pointer; font-size: 1rem; text-decoration: none; transition: 0.3s; margin-top: 1rem; }
+        .btn:hover { background: #e07630; transform: translateY(-2px); }
+
+        /* Քարտեր */
+        .container { max-width: 1100px; margin: 3rem auto; padding: 0 2rem; }
+        .section-title { text-align: center; margin-bottom: 2rem; color: var(--primary); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+        .card h3 { margin-bottom: 1rem; color: var(--primary); }
+
+        /* Ինտերակտիվ դաշնամուր */
+        .piano { display: flex; justify-content: center; gap: 8px; margin-top: 1.5rem; }
+        .key { width: 55px; height: 150px; background: white; border: 2px solid #ccc; border-radius: 0 0 8px 8px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; user-select: none; transition: 0.1s; }
+        .key:active, .key.active { background: var(--secondary); color: white; transform: translateY(4px); }
+
+        /* Ֆորմա */
+        form { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        input, textarea, select { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+        #form-status { margin-top: 1rem; font-weight: bold; text-align: center; }
+
+        /* Մոդալ պատուհան */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 200; }
+        .modal-content { background: white; padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+
+        footer { text-align: center; padding: 2rem; background: var(--primary); color: white; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>🎵 Երաժշտական Աշխարհ</h2>
+        <nav>
+            <a href="#methods">Մեթոդիկա</a>
+            <a href="#piano-section">Ինտերակտիվ Գործիք</a>
+            <a href="#contact">Հետադարձ Կապ</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Նախադպրոցական Երաժշտական Կրթություն և Թերապիա</h1>
+        <p>Ժամանակակից մոտեցումներ, լոգոռիթմիկա և նեյրոխաղեր երեխաների ներդաշնակ զարգացման համար</p>
+        <a href="#methods" class="btn">Ուսումնասիրել նյութերը</a>
+    </section>
+
+    <section id="methods" class="container">
+        <h2 class="section-title">Մեթոդական Ուղղություններ</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🎶 Լոգոռիթմիկա</h3>
+                <p>Խոսքի, շարժման և երաժշտության համադրում՝ երեխաների խոսքային և շարժողական հմտությունների զարգացման համար։</p>
+                <button class="btn" onclick="openModal('Լոգոռիթմիկա', 'Լոգոռիթմիկ վարժությունները օգնում են կարգավորել շնչառությունը, զարգացնել ռիթմի զգացողությունը և հաղթահարել խոսքային դժվարությունները խաղային միջավայրում։')">Մանրամասն</button>
+            </div>
+            <div class="card">
+                <h3>🧠 Նեյրոխաղեր</h3>
+                <p>Ուղեղի երկու կիսագնդերի համաչափ աշխատանքը խթանող ռիթմիկ և կոորդինացիոն վարժություններ։</p>
+                <button class="btn" onclick="openModal('Նեյրոխաղեր', 'Երաժշտական նեյրոխաղերը զարգացնում են ուշադրությունը, հիշողությունը և մանր մոտորիկան՝ ռիթմիկ պատկերների կրկնության միջոցով։')">Մանրամասն</button>
+            </div>
+            <div class="card">
+                <h3>🌿 Երաժշտաթերապիա</h3>
+                <p>Հուզական ոլորտի կարգավորում և հանգստացնող միջավայրի ստեղծում երաժշտական հնչյունների միջոցով։</p>
+                <button class="btn" onclick="openModal('Երաժշտաթերապիա', 'Անհատական և խմբային երաժշտաթերապիան նպաստում է տագնապայնության նվազեցմանը և հաղորդակցման հմտությունների բարելավմանը։')">Մանրամասն</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="piano-section" class="container" style="text-align: center;">
+        <h2 class="section-title">Փորձիր նվագել (Ինտերակտիվ օկտավա)</h2>
+        <p>Սեղմիր ստեղների վրա՝ հնչյունները լսելու համար</p>
+        <div class="piano">
+            <div class="key" onclick="playNote(261.63, this)">Դո</div>
+            <div class="key" onclick="playNote(293.66, this)">Ռե</div>
+            <div class="key" onclick="playNote(329.63, this)">Մի</div>
+            <div class="key" onclick="playNote(349.23, this)">Ֆա</div>
+            <div class="key" onclick="playNote(392.00, this)">Սոլ</div>
+            <div class="key" onclick="playNote(440.00, this)">Լյա</div>
+            <div class="key" onclick="playNote(493.88, this)">Սի</div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2 class="section-title">Գրանցվել խորհրդատվության կամ վերապատրաստման</h2>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Անուն Ազգանուն *</label>
+                <input type="text" id="name" required placeholder="Օրինակ՝ Անի Սարգսյան">
+            </div>
+            <div class="form-group">
+                <label for="topic">Թեմայի ընտրություն</label>
+                <select id="topic">
+                    <option value="Մանկավարժների վերապատրաստում">Մանկավարժների վերապատրաստում</option>
+                    <option value="Երաժշտաթերապիա">Երաժշտաթերապիա</option>
+                    <option value="Մեթոդական նյութերի հարցում">Մեթոդական նյութերի հարցում</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Հաղորդագրություն *</label>
+                <textarea id="message" rows="4" required placeholder="Գրեք ձեր հարցը այստեղ..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Ուղարկել հայտ
