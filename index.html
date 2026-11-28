@@ -113,14 +113,18 @@
 
     <section id="contact" class="container">
         <h2 class="section-title">Գրանցվել խորհրդատվության կամ վերապատրաստման</h2>
-        <form id="contactForm">
+        <form id="contactForm" action="https://formspree.io/f/mzerqazb" method="POST">
             <div class="form-group">
                 <label for="name">Անուն Ազգանուն *</label>
-                <input type="text" id="name" required placeholder="Օրինակ՝ Անի Սարգսյան">
+                <input type="text" id="name" name="name" required placeholder="Օրինակ՝ Անի Սարգսյան">
+            </div>
+            <div class="form-group">
+                <label for="phone_or_email">Հեռախոսահամար կամ էլ․ փոստ *</label>
+                <input type="text" id="phone_or_email" name="contact" required placeholder="Օրինակ՝ 09x-xx-xx-xx կամ email">
             </div>
             <div class="form-group">
                 <label for="topic">Թեմայի ընտրություն</label>
-                <select id="topic">
+                <select id="topic" name="topic">
                     <option value="Մանկավարժների վերապատրաստում">Մանկավարժների վերապատրաստում</option>
                     <option value="Երաժշտաթերապիա">Երաժշտաթերապիա</option>
                     <option value="Մեթոդական նյութերի հարցում">Մեթոդական նյութերի հարցում</option>
@@ -128,7 +132,7 @@
             </div>
             <div class="form-group">
                 <label for="message">Հաղորդագրություն *</label>
-                <textarea id="message" rows="4" required placeholder="Գրեք ձեր հարցը այստեղ..."></textarea>
+                <textarea id="message" name="message" rows="4" required placeholder="Գրեք ձեր հարցը այստեղ..."></textarea>
             </div>
             <button type="submit" class="btn" style="width: 100%;">Ուղարկել հայտը</button>
             <div id="form-status"></div>
@@ -200,15 +204,36 @@
             });
         });
 
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const topic = document.getElementById('topic').value;
-            const status = document.getElementById('form-status');
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('form-status');
 
-            status.style.color = 'green';
-            status.textContent = `Շնորհակալություն, ${name}։ Ձեր հայտը («${topic}» թեմայով) հաջողությամբ գրանցվեց։`;
-            this.reset();
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            formStatus.style.color = '#4a6fa5';
+            formStatus.textContent = 'Ուղարկվում է...';
+
+            try {
+                const response = await fetch(this.action, {
+                    method: this.method,
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    const name = formData.get('name');
+                    const topic = formData.get('topic');
+                    formStatus.style.color = 'green';
+                    formStatus.textContent = `Շնորհակալություն, ${name}։ Ձեր հայտը («${topic}» թեմայով) հաջողությամբ ուղարկվեց։`;
+                    this.reset();
+                } else {
+                    formStatus.style.color = 'crimson';
+                    formStatus.textContent = 'Չհաջողվեց ուղարկել հայտը։ Ստուգեք Formspree հղումը։';
+                }
+            } catch (error) {
+                formStatus.style.color = 'crimson';
+                formStatus.textContent = 'Կապի սխալ առաջացավ։ Փորձեք կրկին։';
+            }
         });
     </script>
 </body>
