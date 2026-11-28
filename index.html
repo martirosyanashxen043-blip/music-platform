@@ -13,41 +13,36 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
-        
-        /* Նավիգացիա */
+
         header { background: var(--primary); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
         nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; transition: 0.3s; }
         nav a:hover { color: var(--secondary); }
 
-        /* Գլխավոր հատված */
         .hero { text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, #e0eafc, #cfdef3); }
         .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
         .btn { display: inline-block; background: var(--secondary); color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 25px; cursor: pointer; font-size: 1rem; text-decoration: none; transition: 0.3s; margin-top: 1rem; }
         .btn:hover { background: #e07630; transform: translateY(-2px); }
 
-        /* Քարտեր */
         .container { max-width: 1100px; margin: 3rem auto; padding: 0 2rem; }
         .section-title { text-align: center; margin-bottom: 2rem; color: var(--primary); }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
         .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
         .card h3 { margin-bottom: 1rem; color: var(--primary); }
 
-        /* Ինտերակտիվ դաշնամուր */
-        .piano { display: flex; justify-content: center; gap: 8px; margin-top: 1.5rem; }
+        .piano { display: flex; justify-content: center; gap: 8px; margin-top: 1.5rem; flex-wrap: wrap; }
         .key { width: 55px; height: 150px; background: white; border: 2px solid #ccc; border-radius: 0 0 8px 8px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; user-select: none; transition: 0.1s; }
         .key:active, .key.active { background: var(--secondary); color: white; transform: translateY(4px); }
 
-        /* Ֆորմա */
         form { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); max-width: 600px; margin: 0 auto; }
         .form-group { margin-bottom: 1.2rem; }
         label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
         input, textarea, select { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
         #form-status { margin-top: 1rem; font-weight: bold; text-align: center; }
 
-        /* Մոդալ պատուհան */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 200; }
+        .modal.show { display: flex; }
         .modal-content { background: white; padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; position: relative; }
-        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
 
         footer { text-align: center; padding: 2rem; background: var(--primary); color: white; margin-top: 4rem; }
     </style>
@@ -55,7 +50,7 @@
 <body>
 
     <header>
-        <h2>🎵 Երաժշտական Աշխարհ</h2>
+        <h2>Երաժշտական Աշխարհ</h2>
         <nav>
             <a href="#methods">Մեթոդիկա</a>
             <a href="#piano-section">Ինտերակտիվ Գործիք</a>
@@ -73,19 +68,31 @@
         <h2 class="section-title">Մեթոդական Ուղղություններ</h2>
         <div class="grid">
             <div class="card">
-                <h3>🎶 Լոգոռիթմիկա</h3>
+                <h3>Լոգոռիթմիկա</h3>
                 <p>Խոսքի, շարժման և երաժշտության համադրում՝ երեխաների խոսքային և շարժողական հմտությունների զարգացման համար։</p>
-                <button class="btn" onclick="openModal('Լոգոռիթմիկա', 'Լոգոռիթմիկ վարժությունները օգնում են կարգավորել շնչառությունը, զարգացնել ռիթմի զգացողությունը և հաղթահարել խոսքային դժվարությունները խաղային միջավայրում։')">Մանրամասն</button>
+                <button type="button" class="btn detail-btn"
+                    data-title="Լոգոռիթմիկա"
+                    data-text="Լոգոռիթմիկ վարժությունները օգնում են կարգավորել շնչառությունը, զարգացնել ռիթմի զգացողությունը և հաղթահարել խոսքային դժվարությունները խաղային միջավայրում։">
+                    Մանրամասն
+                </button>
             </div>
             <div class="card">
-                <h3>🧠 Նեյրոխաղեր</h3>
+                <h3>Նեյրոխաղեր</h3>
                 <p>Ուղեղի երկու կիսագնդերի համաչափ աշխատանքը խթանող ռիթմիկ և կոորդինացիոն վարժություններ։</p>
-                <button class="btn" onclick="openModal('Նեյրոխաղեր', 'Երաժշտական նեյրոխաղերը զարգացնում են ուշադրությունը, հիշողությունը և մանր մոտորիկան՝ ռիթմիկ պատկերների կրկնության միջոցով։')">Մանրամասն</button>
+                <button type="button" class="btn detail-btn"
+                    data-title="Նեյրոխաղեր"
+                    data-text="Երաժշտական նեյրոխաղերը զարգացնում են ուշադրությունը, հիշողությունը և մանր մոտորիկան՝ ռիթմիկ պատկերների կրկնության միջոցով։">
+                    Մանրամասն
+                </button>
             </div>
             <div class="card">
-                <h3>🌿 Երաժշտաթերապիա</h3>
+                <h3>Երաժշտաթերապիա</h3>
                 <p>Հուզական ոլորտի կարգավորում և հանգստացնող միջավայրի ստեղծում երաժշտական հնչյունների միջոցով։</p>
-                <button class="btn" onclick="openModal('Երաժշտաթերապիա', 'Անհատական և խմբային երաժշտաթերապիան նպաստում է տագնապայնության նվազեցմանը և հաղորդակցման հմտությունների բարելավմանը։')">Մանրամասն</button>
+                <button type="button" class="btn detail-btn"
+                    data-title="Երաժշտաթերապիա"
+                    data-text="Անհատական և խմբային երաժշտաթերապիան նպաստում է տագնապայնության նվազեցմանը և հաղորդակցման հմտությունների բարելավմանը։">
+                    Մանրամասն
+                </button>
             </div>
         </div>
     </section>
@@ -94,13 +101,13 @@
         <h2 class="section-title">Փորձիր նվագել (Ինտերակտիվ օկտավա)</h2>
         <p>Սեղմիր ստեղների վրա՝ հնչյունները լսելու համար</p>
         <div class="piano">
-            <div class="key" onclick="playNote(261.63, this)">Դո</div>
-            <div class="key" onclick="playNote(293.66, this)">Ռե</div>
-            <div class="key" onclick="playNote(329.63, this)">Մի</div>
-            <div class="key" onclick="playNote(349.23, this)">Ֆա</div>
-            <div class="key" onclick="playNote(392.00, this)">Սոլ</div>
-            <div class="key" onclick="playNote(440.00, this)">Լյա</div>
-            <div class="key" onclick="playNote(493.88, this)">Սի</div>
+            <div class="key" data-freq="261.63">Դո</div>
+            <div class="key" data-freq="293.66">Ռե</div>
+            <div class="key" data-freq="329.63">Մի</div>
+            <div class="key" data-freq="349.23">Ֆա</div>
+            <div class="key" data-freq="392.00">Սոլ</div>
+            <div class="key" data-freq="440.00">Լյա</div>
+            <div class="key" data-freq="493.88">Սի</div>
         </div>
     </section>
 
@@ -123,4 +130,86 @@
                 <label for="message">Հաղորդագրություն *</label>
                 <textarea id="message" rows="4" required placeholder="Գրեք ձեր հարցը այստեղ..."></textarea>
             </div>
-            <button type="submit" class="btn" style="width: 100%;">Ուղարկել հայտ
+            <button type="submit" class="btn" style="width: 100%;">Ուղարկել հայտը</button>
+            <div id="form-status"></div>
+        </form>
+    </section>
+
+    <div id="infoModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button type="button" class="close-btn" id="closeModalBtn" aria-label="Փակել">&times;</button>
+            <h3 id="modalTitle" style="color: var(--primary); margin-bottom: 1rem;"></h3>
+            <p id="modalText"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Երաժշտական Կրթության Հարթակ</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('infoModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        document.querySelectorAll('.detail-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                modalTitle.textContent = btn.getAttribute('data-title');
+                modalText.textContent = btn.getAttribute('data-text');
+                modal.classList.add('show');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModal();
+        });
+
+        let audioCtx = null;
+        function playNote(freq, element) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+
+            element.classList.add('active');
+            setTimeout(() => element.classList.remove('active'), 200);
+        }
+
+        document.querySelectorAll('.key').forEach(key => {
+            key.addEventListener('click', () => {
+                const freq = parseFloat(key.getAttribute('data-freq'));
+                playNote(freq, key);
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const topic = document.getElementById('topic').value;
+            const status = document.getElementById('form-status');
+
+            status.style.color = 'green';
+            status.textContent = `Շնորհակալություն, ${name}։ Ձեր հայտը («${topic}» թեմայով) հաջողությամբ գրանցվեց։`;
+            this.reset();
+        });
+    </script>
+</body>
+</html>
